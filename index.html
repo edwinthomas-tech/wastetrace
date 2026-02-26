@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WasteTrace — Accountability-Based Waste Intelligence</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/variables.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+</head>
+
+<body>
+
+<!-- ================= HERO ================= -->
+<header class="app-header">
+  <div class="hero">
+    <div class="hero-left">
+      <img src="assets/images/logo.svg" class="logo" alt="WasteTrace logo" />
+      <h1>WasteTrace</h1>
+
+      <p class="hero-tagline">
+        Accountability-first waste intelligence for institutions
+      </p>
+
+      <p class="hero-sub">
+        Measure • Attribute • Reduce
+      </p>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="container">
+
+  <!-- -------- Waste Entry Card -------- -->
+  <section class="card">
+    <h2>Log Waste</h2>
+    <p class="muted">
+      Waste is logged per source to enable accountability and reduction
+    </p>
+
+    <form id="wasteForm" class="form-grid">
+
+      <!-- Waste ID with QR affordance -->
+      <div class="input-with-icon">
+        <input
+          id="unit"
+          placeholder="Scan or enter Waste ID"
+          aria-label="Waste ID"
+          required
+        />
+        <span class="qr-icon" title="Scan QR on waste bin">
+          &#9635;
+        </span>
+      </div>
+
+      <input
+        id="wet"
+        type="number"
+        step="0.01"
+        placeholder="Wet Waste (kg)"
+        required
+      />
+
+      <input
+        id="dry"
+        type="number"
+        step="0.01"
+        placeholder="Dry Waste (kg)"
+        required
+      />
+
+      <input
+        id="plastic"
+        type="number"
+        step="0.01"
+        placeholder="Plastic Waste (kg)"
+        required
+      />
+
+      <!-- AI Assist -->
+      <div class="ai-row">
+        <input type="file" accept="image/*" />
+        <button
+          type="button"
+          class="secondary"
+          onclick="autoFill()"
+        >
+          AI Assist
+        </button>
+      </div>
+
+      <button type="submit" class="primary">
+        Submit Entry
+      </button>
+    </form>
+  </section>
+
+  <!-- -------- Leaderboard -------- -->
+  <section class="card">
+    <h2>Accountability Board</h2>
+    <p class="muted">
+      Higher scores indicate higher waste impact
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Waste ID</th>
+          <th>Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="leaderboard">
+        <!-- Dynamic rows -->
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- ================= SCRIPTS ================= -->
+
+
+<script type="module" src="assets/js/logic.js"></script>
+<script type="module" src="assets/js/ai-mock.js"></script>
+<script type="module" src="assets/js/firebase.js"></script>
+<script type="module" src="assets/js/ui.js"></script>
+</body>
+</html>
